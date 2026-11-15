@@ -1,10 +1,27 @@
 # Midjourney SREF Combiner
 
-검수된 Midjourney SREF 코드와 임의 코드를 DB·랜덤·혼합 방식으로 조합하는 웹 애플리케이션입니다.
+검수된 Midjourney SREF 코드와 임의 코드를 DB·랜덤·혼합 방식으로 조합하고, 근거가 확인된 스타일 프리셋을 제공하는 웹 애플리케이션입니다.
 
-## v1.5.0 데이터 관리 구조
+## v1.6.0 핵심 변경
 
-이 버전부터 SREF 데이터를 TypeScript 배열과 Excel에 각각 수동 입력하지 않습니다.
+기존의 6개 카테고리 × 2개 샘플 프리셋을 폐기했습니다. v1.6.0은 **12개 실사용 카테고리 × 각 6개 = 72개 프리셋**을 제공합니다.
+
+- 시네마틱 / 필름
+- 패션 / 에디토리얼
+- 인물 / 뷰티
+- 아날로그 / 빈티지
+- 일러스트 / 그래픽
+- 애니 / Niji
+- 판타지 / 초현실
+- 제품 / 광고
+- 건축 / 인테리어
+- 미니멀 / 디자인
+- 3D / CGI
+- 파인아트 / 회화
+
+프리셋에 쓰는 코드는 `data/imports/2026-11-15-curated-presets.txt`를 통해 일반 DB 파이프라인에 편입됩니다. `scripts/test-presets.mjs`가 빌드 전에 모든 프리셋 코드가 실제 생성 DB에 존재하는지 검사합니다.
+
+## 데이터 관리 구조
 
 ```text
 data/imports/*.txt
@@ -16,12 +33,22 @@ client/src/data/sref-database.json
 웹앱 + Excel 자동 생성
 ```
 
+프리셋은 별도 카탈로그로 관리합니다.
+
+```text
+client/src/data/preset-catalog.json
+        ↓
+scripts/test-presets.mjs ── DB 코드 존재 여부 검증
+        ↓
+스타일 프리셋 UI
+```
+
 ### 새 SREF 추가 방법
 
-1. `data/imports/` 폴더에 `.txt` 파일을 추가합니다.
-2. 파일 안에는 Midjourney 명령을 원문 그대로 넣어도 됩니다.
-3. GitHub에 Commit/Push 합니다.
-4. Vercel 빌드 시 자동으로 모든 TXT 파일을 읽어 DB를 갱신합니다.
+1. `data/imports/`에 `.txt` 파일을 추가합니다.
+2. GitHub에 Commit/Push 합니다.
+3. Vercel 빌드가 모든 TXT를 읽어 DB를 다시 생성합니다.
+4. 신규 코드 수는 화면에 자동 반영됩니다.
 
 예시:
 
@@ -33,37 +60,22 @@ client/src/data/sref-database.json
 --sref 4371870492 --profile op2hwq1
 ```
 
-자동 파서는 코드뿐 아니라 다음 메타데이터도 보존합니다.
+## 프리셋 근거와 주의사항
 
-- SREF 가중치 (`::1`, `::0.8` 등)
-- Niji 버전 (`--niji 7`)
-- Midjourney 버전 (`--v 8.1`)
-- 프로필 (`--profile ...`)
-- 원본 파일명과 행 번호
+프리셋은 공개 SREF 라이브러리에서 스타일 특성을 확인한 코드를 사용합니다. 상세 출처는 `PRESET_SOURCES.md`에 기록했습니다.
 
-동일 코드가 여러 TXT 파일에 등장하면 최종 코드 DB에서는 한 번만 포함되며, 출현 기록은 모두 메타데이터로 남습니다. 현재 데이터는 **837개 고유 코드 / 851회 출현 / 2개 TXT**입니다.
+SREF 결과는 프롬프트와 Midjourney/Niji 모델 버전에 따라 달라질 수 있습니다. 카탈로그의 스타일명은 해당 공개 레퍼런스의 태그·설명을 바탕으로 한 탐색용 분류입니다.
 
 ## 주요 기능
 
 - DB 전용 / 완전 랜덤 / 혼합 3가지 생성 모드
-- 검수 DB에서 중복 없는 코드 선택
-- 100000~999999 범위 6자리 랜덤 코드 생성
-- DB + 랜덤 혼합 조합
-- 가중치 생성
-- 스타일 프리셋
+- TXT 자동 import와 중복 제거
+- SREF 가중치 / Niji / 버전 / Profile 메타데이터 보존
+- 12개 카테고리 / 72개 검증 프리셋
+- 프리셋별 출처 표시와 원클릭 복사
 - 키워드 추천
 - 히스토리 및 즐겨찾기
-- 공유/비교
-
-## 데이터 파일
-
-- 원본 import: `data/imports/*.txt`
-- 최종 웹앱 DB: `client/src/data/sref-database.json` (자동 생성)
-- Excel: `data/generated/midjourney_sref_database.xlsx` (자동 생성)
-- 배포용 Excel: `client/public/data/midjourney_sref_database.xlsx` → 사이트의 `/data/midjourney_sref_database.xlsx`
-- 호환 API: `client/src/lib/srefDatabase.ts`
-
-`client/src/data/sref-database.json`과 `data/generated/*`는 빌드 스크립트가 생성하므로 직접 편집하지 않는 것을 권장합니다.
+- Excel 자동 생성
 
 ## 실행
 
@@ -78,15 +90,25 @@ pnpm dev
 pnpm build
 ```
 
-DB만 다시 생성하려면:
+빌드는 다음 순서로 실행됩니다.
 
-```bash
-pnpm generate:sref
+```text
+SREF DB 생성 → 프리셋/DB 관계 검증 → Vite build
 ```
 
-## 배포
+프리셋 검증만 실행:
 
-GitHub 저장소가 Vercel에 연결되어 있으면 `data/imports`에 새 TXT 파일을 올리고 Commit하는 것만으로 다음 배포에서 DB가 갱신됩니다.
+```bash
+pnpm test:presets
+```
+
+## 직접 수정하지 않는 파일
+
+- `client/src/data/sref-database.json`
+- `data/generated/sref-database.json`
+- `data/generated/midjourney_sref_database.xlsx`
+
+위 파일은 빌드 결과물입니다. SREF 원본은 `data/imports/*.txt`입니다.
 
 ## 기술 스택
 

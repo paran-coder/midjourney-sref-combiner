@@ -1,52 +1,48 @@
-# v1.5.0 검증 결과
+# v1.6.0 검증 결과
 
-검증일: 2026-08-31
+검증일: 2026-11-15
 
-## 데이터 마이그레이션
+## 프리셋 카탈로그
 
-- v1.4.1 기존 DB: 837개
-- v1.5.0 TXT 파이프라인 결과: 837개
-- 값 일치: 통과
-- 배열 순서 일치: 통과
-- 최종 중복 코드: 0개
-- 전체 출현: 851회
-- 중복 출현: 14회
+- 카테고리: 12개
+- 프리셋: 72개
+- 프리셋 코드 참조: 72회
+- 큐레이션 고유 코드: 70개
+- 카테고리당 최소 프리셋: 6개
+- 중복 category id: 0
+- 중복 preset id: 0
+- 출처 URL 누락: 0
+- 태그 누락: 0
 
-## 메타데이터
+## DB 관계
 
-- 가중치 포함 출현: 2회
-- Niji 옵션 포함 출현: 6회
-- 버전 옵션 포함 출현: 1회
-- Profile 포함 출현: 1회
-- `1235558871::1`: weight 1 확인
-- `3623850304 --v 8.1`: version 8.1 확인
-- `4371870492 (--profile op2hwq1과 함께)`: profile `op2hwq1` 추출 확인
-- `917326586`: 기존 DB + Niji 명령의 두 출현 기록 보존 확인
+로컬 v1.5.0 기준 데이터에 큐레이션 TXT를 추가해 검증:
 
-## 신규 TXT 시뮬레이션
+- 생성 DB: 907개 고유 코드
+- 프리셋 72회 코드 참조가 모두 생성 DB에 존재: 통과
+- SREF 파서 회귀 테스트: 통과
 
-기존 2개 TXT에 테스트 TXT를 추가한 임시 데이터셋으로 검증했습니다.
+2026-11-15 현재 GitHub `data/imports` 5개 TXT를 같은 파싱 규칙으로 재집계한 결과:
 
-- 신규 코드 2개 + 기존 중복 1개 입력
-- 고유 코드: 837 → 839
-- 전체 출현: 851 → 854
-- 기존 중복 코드는 코드 목록에 재추가되지 않음
-- 신규 weight / Niji / Profile / version 메타데이터 보존 확인
+- 기존 고유 코드: 1,256개
+- 큐레이션 고유 코드: 70개
+- 기존 데이터와 큐레이션 중복: 0개
+- 현재 GitHub에 업데이트를 덮어쓴 뒤 예상 고유 코드: 1,326개
 
-## Excel
+실제 Vercel 빌드에서는 `[SREF DB]` 로그가 최종 수량을 다시 계산하므로 이 숫자가 최종 기준입니다.
 
-자동 생성 Excel을 OOXML ZIP 검사와 `artifact_tool` 재불러오기로 검증했습니다.
+## 소스 검사
 
-- `요약`: A1:B10
-- `sref_codes`: 헤더 포함 838행
-- `출현_근거`: 헤더 포함 852행
-- `원본_파일`: 헤더 포함 3행
-- 헤더 고정 및 자동 필터 적용
-- 주요 요약 범위 렌더링 확인
+- `scripts/build-sref-db.mjs`: Node 구문 검사 통과
+- `scripts/test-presets.mjs`: Node 구문 검사 및 실행 통과
+- `scripts/test-sref-pipeline.mjs`: 실행 통과
+- client TS/TSX 78개 파일 TypeScript 구문 변환 검사: 오류 0개
+- 현재 작업 컨테이너에는 프로젝트 `node_modules`가 없어 의존성까지 포함한 전체 `tsc` / Vite bundle은 실행하지 못함
 
-## TypeScript / 소스
+## 배포 시 확인할 로그
 
-- `srefDatabase.ts`, `srefGenerator.ts`, `aiRecommend.ts` 별도 strict TypeScript 검사 통과
-- 전체 client TS/TSX 78개 파일 구문 변환 검사: 오류 0
-- 외부 패키지를 새로 추가하지 않음
-- 현재 검증 환경에는 프로젝트 `node_modules`가 없고 외부 네트워크가 차단되어 전체 Vite 번들 빌드는 실행하지 못함
+```text
+[SREF DB] ... unique codes / ... occurrences / ... TXT files
+[PRESETS] 12 categories / 72 presets / 72 code references verified against ... DB codes
+vite ... building...
+```

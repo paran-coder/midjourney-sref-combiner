@@ -1,0 +1,1158 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "version": "1.6.0",
+    "curation": "External style evidence + automatic DB inclusion",
+    "note": "SREF results can vary by prompt and Midjourney model version."
+  },
+  "categories": [
+    {
+      "id": "cinematic-film",
+      "name": "시네마틱 / 필름",
+      "description": "영화적 톤, 필름 질감, 사진 기반 무드",
+      "icon": "🎬",
+      "presets": [
+        {
+          "id": "blue-vintage-film",
+          "name": "블루 빈티지 필름",
+          "description": "차가운 블루 톤과 빈티지 사진 질감",
+          "codes": [
+            "1405812467"
+          ],
+          "tags": [
+            "사진",
+            "빈티지",
+            "필름"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Film"
+        },
+        {
+          "id": "classic-film-frame",
+          "name": "클래식 필름 프레임",
+          "description": "정통 필름 사진에 가까운 자연스러운 프레임",
+          "codes": [
+            "3747634208"
+          ],
+          "tags": [
+            "사진",
+            "필름"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Film"
+        },
+        {
+          "id": "vintage-photo-film",
+          "name": "빈티지 포토 필름",
+          "description": "낡은 인화지와 아날로그 카메라 감성",
+          "codes": [
+            "20032025"
+          ],
+          "tags": [
+            "사진",
+            "빈티지",
+            "필름"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Film"
+        },
+        {
+          "id": "natural-cinema-film",
+          "name": "내추럴 시네 필름",
+          "description": "과장되지 않은 자연스러운 영화 사진 톤",
+          "codes": [
+            "4257518049"
+          ],
+          "tags": [
+            "사진",
+            "필름"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Film"
+        },
+        {
+          "id": "realism-film",
+          "name": "리얼리즘 필름",
+          "description": "현실적인 사진 묘사와 필름 룩",
+          "codes": [
+            "306318349"
+          ],
+          "tags": [
+            "사진",
+            "리얼리즘",
+            "필름"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Film"
+        },
+        {
+          "id": "cool-blue-film",
+          "name": "쿨 블루 필름",
+          "description": "푸른 계열의 차분한 필름 무드",
+          "codes": [
+            "1821203982"
+          ],
+          "tags": [
+            "사진",
+            "블루",
+            "필름"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Film"
+        }
+      ]
+    },
+    {
+      "id": "fashion-editorial",
+      "name": "패션 / 에디토리얼",
+      "description": "패션 화보, 컬러 에디토리얼, 필름 패션",
+      "icon": "👗",
+      "presets": [
+        {
+          "id": "retro-pop-editorial",
+          "name": "레트로 팝 에디토리얼",
+          "description": "팝 컬러와 빈티지 레드가 섞인 패션 화보",
+          "codes": [
+            "1793896262"
+          ],
+          "tags": [
+            "사진",
+            "패션",
+            "팝",
+            "빈티지"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Fashion"
+        },
+        {
+          "id": "black-gold-editorial",
+          "name": "블랙 골드 에디토리얼",
+          "description": "블랙과 골드 중심의 고급 패션 톤",
+          "codes": [
+            "1809520460"
+          ],
+          "tags": [
+            "패션",
+            "블랙",
+            "골드"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Fashion"
+        },
+        {
+          "id": "purple-fashion",
+          "name": "퍼플 패션",
+          "description": "보라색 중심의 감각적인 패션 이미지",
+          "codes": [
+            "1436083653"
+          ],
+          "tags": [
+            "사진",
+            "패션",
+            "퍼플"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Fashion"
+        },
+        {
+          "id": "orange-fashion",
+          "name": "오렌지 패션",
+          "description": "따뜻한 오렌지 컬러의 에디토리얼",
+          "codes": [
+            "3052559503"
+          ],
+          "tags": [
+            "사진",
+            "패션",
+            "오렌지"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Fashion"
+        },
+        {
+          "id": "fashion-film",
+          "name": "패션 필름",
+          "description": "필름 질감이 살아있는 패션 사진",
+          "codes": [
+            "878803659"
+          ],
+          "tags": [
+            "사진",
+            "필름",
+            "패션"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Fashion"
+        },
+        {
+          "id": "cinematic-fashion-film",
+          "name": "시네 패션 필름",
+          "description": "패션과 필름 룩을 결합한 화보 스타일",
+          "codes": [
+            "8495168689"
+          ],
+          "tags": [
+            "사진",
+            "필름",
+            "패션"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Fashion"
+        }
+      ]
+    },
+    {
+      "id": "portrait-beauty",
+      "name": "인물 / 뷰티",
+      "description": "인물 중심의 우아한 조명, 뷰티·포트레이트",
+      "icon": "💄",
+      "presets": [
+        {
+          "id": "luminous-silk-realism",
+          "name": "루미너스 실크 리얼리즘",
+          "description": "부드러운 광택과 사실적인 인물 표현",
+          "codes": [
+            "1285493017"
+          ],
+          "tags": [
+            "인물",
+            "시네마틱",
+            "리얼리즘"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-1285493017"
+        },
+        {
+          "id": "silk-portraiture",
+          "name": "실크 포트레처",
+          "description": "섬세하고 우아한 패션 포트레이트",
+          "codes": [
+            "1317331842"
+          ],
+          "tags": [
+            "인물",
+            "패션",
+            "시네마틱"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-1317331842"
+        },
+        {
+          "id": "cinematic-oil-portrait",
+          "name": "시네마틱 오일 포트레이트",
+          "description": "회화적 질감과 영화적 인물 조명",
+          "codes": [
+            "1610475293"
+          ],
+          "tags": [
+            "인물",
+            "유화",
+            "시네마틱"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-1610475293"
+        },
+        {
+          "id": "pastel-fantasy-portrait",
+          "name": "파스텔 판타지 포트레이트",
+          "description": "파스텔과 판타지 무드의 부드러운 인물",
+          "codes": [
+            "718616931"
+          ],
+          "tags": [
+            "인물",
+            "파스텔",
+            "판타지"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-718616931"
+        },
+        {
+          "id": "botanical-editorial",
+          "name": "보태니컬 에디토리얼",
+          "description": "자연·꽃의 분위기를 섞은 우아한 인물 화보",
+          "codes": [
+            "1760819485"
+          ],
+          "tags": [
+            "인물",
+            "패션",
+            "자연"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-1760819485"
+        },
+        {
+          "id": "amber-twilight-portrait",
+          "name": "앰버 트와일라이트",
+          "description": "따뜻한 앰버 톤의 빈티지 시네마틱 인물",
+          "codes": [
+            "1967568318"
+          ],
+          "tags": [
+            "인물",
+            "빈티지",
+            "시네마틱"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-1967568318"
+        }
+      ]
+    },
+    {
+      "id": "analog-vintage",
+      "name": "아날로그 / 빈티지",
+      "description": "오래된 필름, 레트로 컬러, 인쇄·회화 질감",
+      "icon": "📼",
+      "presets": [
+        {
+          "id": "amber-vintage-portrait",
+          "name": "앰버 빈티지 포트레이트",
+          "description": "따뜻한 빈티지 색감과 인물 중심 무드",
+          "codes": [
+            "524463246"
+          ],
+          "tags": [
+            "시네마틱",
+            "빈티지",
+            "인물"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-524463246"
+        },
+        {
+          "id": "vintage-elegant-cinema",
+          "name": "빈티지 엘레강스",
+          "description": "빈티지 필름에 우아한 시네마틱 톤",
+          "codes": [
+            "70798185"
+          ],
+          "tags": [
+            "시네마틱",
+            "빈티지",
+            "엘레강트"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-70798185"
+        },
+        {
+          "id": "amber-glow-portrait",
+          "name": "앰버 글로우",
+          "description": "따뜻한 황갈색의 복고 포트레이트",
+          "codes": [
+            "731129563"
+          ],
+          "tags": [
+            "시네마틱",
+            "빈티지",
+            "인물"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-731129563"
+        },
+        {
+          "id": "faded-botanical-memoir",
+          "name": "페이디드 보태니컬",
+          "description": "바랜 식물 도감과 회고록 같은 인쇄 감성",
+          "codes": [
+            "1306223327"
+          ],
+          "tags": [
+            "빈티지",
+            "일러스트",
+            "자연"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-1306223327"
+        },
+        {
+          "id": "vintage-minimal",
+          "name": "빈티지 미니멀",
+          "description": "절제된 회색 계열의 오래된 디자인 감성",
+          "codes": [
+            "3348836972"
+          ],
+          "tags": [
+            "빈티지",
+            "미니멀"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Minimalism"
+        },
+        {
+          "id": "vintage-oil",
+          "name": "빈티지 오일 페인팅",
+          "description": "오래된 유화의 색감과 표면 질감",
+          "codes": [
+            "2379995174"
+          ],
+          "tags": [
+            "빈티지",
+            "유화"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Oil-painting"
+        }
+      ]
+    },
+    {
+      "id": "illustration-graphic",
+      "name": "일러스트 / 그래픽",
+      "description": "벡터, 포스터, 라인아트, 그래픽 디자인",
+      "icon": "✏️",
+      "presets": [
+        {
+          "id": "red-flat-vector",
+          "name": "레드 플랫 벡터",
+          "description": "붉은색 중심의 평면 벡터 일러스트",
+          "codes": [
+            "811417151"
+          ],
+          "tags": [
+            "플랫 벡터",
+            "미니멀",
+            "일러스트"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Minimalism"
+        },
+        {
+          "id": "blue-line-vector",
+          "name": "블루 라인 벡터",
+          "description": "블루 계열의 플랫 벡터와 라인아트",
+          "codes": [
+            "3375027477"
+          ],
+          "tags": [
+            "플랫 벡터",
+            "라인아트",
+            "일러스트"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Minimalism"
+        },
+        {
+          "id": "minimal-illustration",
+          "name": "미니멀 일러스트",
+          "description": "단순한 형태와 제한된 색의 그래픽",
+          "codes": [
+            "4157282216"
+          ],
+          "tags": [
+            "일러스트",
+            "미니멀"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Minimalism"
+        },
+        {
+          "id": "eastern-blue-poster",
+          "name": "동양적 블루 포스터",
+          "description": "동양적 색감과 블루가 결합된 포스터",
+          "codes": [
+            "1045048939"
+          ],
+          "tags": [
+            "포스터",
+            "블루",
+            "동양적"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Poster-design"
+        },
+        {
+          "id": "color-eastern-poster",
+          "name": "컬러 오리엔탈 포스터",
+          "description": "골드·오렌지·블루의 강한 포스터 그래픽",
+          "codes": [
+            "3938908058"
+          ],
+          "tags": [
+            "포스터",
+            "골드",
+            "컬러"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Poster-design"
+        },
+        {
+          "id": "scifi-poster",
+          "name": "SF 그래픽 포스터",
+          "description": "일러스트와 SF 감성의 포스터 디자인",
+          "codes": [
+            "3673730613"
+          ],
+          "tags": [
+            "일러스트",
+            "SF",
+            "포스터"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Poster-design"
+        }
+      ]
+    },
+    {
+      "id": "anime-niji",
+      "name": "애니 / Niji",
+      "description": "애니, 만화, 2D 일러스트 계열 SREF",
+      "icon": "🌸",
+      "presets": [
+        {
+          "id": "anime-black",
+          "name": "블랙 애니",
+          "description": "블랙 중심의 선명한 애니메이션 톤",
+          "codes": [
+            "107126501"
+          ],
+          "tags": [
+            "애니",
+            "블랙"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Anime"
+        },
+        {
+          "id": "glossy-anime-illustration",
+          "name": "글로시 애니 일러스트",
+          "description": "둥근 형태와 선명한 컬러의 애니 일러스트",
+          "codes": [
+            "4293315881"
+          ],
+          "tags": [
+            "애니",
+            "일러스트",
+            "그린"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/srefcodedetail/--sref%204293315881",
+          "testedVersion": "niji 6"
+        },
+        {
+          "id": "red-anime",
+          "name": "레드 애니",
+          "description": "붉은색 중심의 강한 애니 톤",
+          "codes": [
+            "1023041583"
+          ],
+          "tags": [
+            "애니",
+            "레드"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Anime"
+        },
+        {
+          "id": "anime-illustration",
+          "name": "애니 일러스트",
+          "description": "깔끔한 애니메이션형 일러스트",
+          "codes": [
+            "1287455521"
+          ],
+          "tags": [
+            "애니",
+            "일러스트"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Anime"
+        },
+        {
+          "id": "vintage-anime",
+          "name": "빈티지 애니",
+          "description": "옛 애니메이션을 연상시키는 레트로 톤",
+          "codes": [
+            "670552532"
+          ],
+          "tags": [
+            "애니",
+            "빈티지"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Anime"
+        },
+        {
+          "id": "retro-2d-anime",
+          "name": "레트로 2D 애니",
+          "description": "2D와 빈티지 감성을 강조한 애니 스타일",
+          "codes": [
+            "230601018"
+          ],
+          "tags": [
+            "애니",
+            "2D",
+            "빈티지"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Anime"
+        }
+      ]
+    },
+    {
+      "id": "fantasy-surreal",
+      "name": "판타지 / 초현실",
+      "description": "다크 판타지, 초현실, 몽환적 세계관",
+      "icon": "🔮",
+      "presets": [
+        {
+          "id": "dark-fantasy-core",
+          "name": "다크 판타지 코어",
+          "description": "어둡고 밀도 높은 판타지 분위기",
+          "codes": [
+            "3871063252"
+          ],
+          "tags": [
+            "다크 판타지"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Dark-fantasy"
+        },
+        {
+          "id": "dark-fantasy-alt",
+          "name": "다크 판타지 얼터너티브",
+          "description": "또 다른 계열의 어두운 판타지 미학",
+          "codes": [
+            "2930135524"
+          ],
+          "tags": [
+            "다크 판타지"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Dark-fantasy"
+        },
+        {
+          "id": "gothic-fantasy",
+          "name": "고딕 판타지",
+          "description": "고딕 계열의 어둡고 극적인 판타지",
+          "codes": [
+            "2132028756"
+          ],
+          "tags": [
+            "다크 판타지"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Dark-fantasy"
+        },
+        {
+          "id": "black-dark-fantasy",
+          "name": "블랙 다크 판타지",
+          "description": "블랙 중심의 강한 암부와 판타지 무드",
+          "codes": [
+            "2541264632"
+          ],
+          "tags": [
+            "다크 판타지",
+            "블랙"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Dark-fantasy"
+        },
+        {
+          "id": "surreal-halloween",
+          "name": "서리얼 할로윈",
+          "description": "초현실적이고 기괴한 할로윈 무드",
+          "codes": [
+            "99081253"
+          ],
+          "tags": [
+            "초현실",
+            "다크 판타지",
+            "할로윈"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Dark-fantasy"
+        },
+        {
+          "id": "photographic-dark-fantasy",
+          "name": "포토 다크 판타지",
+          "description": "사진적 질감이 살아있는 다크 판타지",
+          "codes": [
+            "4141006139"
+          ],
+          "tags": [
+            "다크 판타지",
+            "사진"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Dark-fantasy"
+        }
+      ]
+    },
+    {
+      "id": "product-ad",
+      "name": "제품 / 광고",
+      "description": "제품사진, 주얼리, 럭셔리 광고와 스틸라이프",
+      "icon": "💎",
+      "presets": [
+        {
+          "id": "luminous-product",
+          "name": "루미너스 럭셔리 제품",
+          "description": "향수·뷰티 제품에 어울리는 부드러운 발광 톤",
+          "codes": [
+            "541189898"
+          ],
+          "tags": [
+            "제품",
+            "광고",
+            "미니멀"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-541189898",
+          "testedVersion": "v7"
+        },
+        {
+          "id": "realistic-jewelry",
+          "name": "리얼리스틱 주얼리",
+          "description": "현실적인 주얼리 제품 사진",
+          "codes": [
+            "2794717703"
+          ],
+          "tags": [
+            "사진",
+            "리얼리즘",
+            "주얼리"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/discover"
+        },
+        {
+          "id": "gold-jewelry-photo",
+          "name": "골드 주얼리 포토",
+          "description": "골드 소재를 강조한 고급 제품사진",
+          "codes": [
+            "2382250703"
+          ],
+          "tags": [
+            "사진",
+            "골드",
+            "주얼리"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/discover"
+        },
+        {
+          "id": "fashion-jewelry-ad",
+          "name": "패션 주얼리 광고",
+          "description": "패션 화보와 제품 광고의 중간 톤",
+          "codes": [
+            "1144523178"
+          ],
+          "tags": [
+            "사진",
+            "패션",
+            "주얼리"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/discover"
+        },
+        {
+          "id": "eastern-luxury-product",
+          "name": "오리엔탈 럭셔리 제품",
+          "description": "레드·골드와 동양적 무드의 제품 표현",
+          "codes": [
+            "3077091409"
+          ],
+          "tags": [
+            "사진",
+            "골드",
+            "주얼리"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/discover"
+        },
+        {
+          "id": "surreal-product-photo",
+          "name": "서리얼 제품 포토",
+          "description": "초현실적 연출과 제품 사진을 결합한 룩",
+          "codes": [
+            "4169240941"
+          ],
+          "tags": [
+            "초현실",
+            "사진",
+            "주얼리"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/discover"
+        }
+      ]
+    },
+    {
+      "id": "architecture-interior",
+      "name": "건축 / 인테리어",
+      "description": "건축 공간, 구조물, 인테리어의 조형적 스타일",
+      "icon": "🏛️",
+      "presets": [
+        {
+          "id": "frost-cathedral",
+          "name": "프로스트 캐시드럴",
+          "description": "차갑고 밝은 성당·건축 공간의 시네마틱 톤",
+          "codes": [
+            "369055792"
+          ],
+          "tags": [
+            "건축",
+            "판타지",
+            "미니멀"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-369055792"
+        },
+        {
+          "id": "surreal-architecture",
+          "name": "서리얼 아키텍처",
+          "description": "초현실적이고 미래적인 건축 콘셉트",
+          "codes": [
+            "425279359"
+          ],
+          "tags": [
+            "건축",
+            "초현실",
+            "미래적"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-425279359"
+        },
+        {
+          "id": "molten-glass-cathedral",
+          "name": "몰튼 글래스 캐시드럴",
+          "description": "유리·용융 재질의 극적인 건축 공간",
+          "codes": [
+            "74923850"
+          ],
+          "tags": [
+            "건축",
+            "초현실",
+            "시네마틱"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-74923850"
+        },
+        {
+          "id": "future-architecture",
+          "name": "퓨처 아키텍처",
+          "description": "미래적이고 영화적인 건축 풍경",
+          "codes": [
+            "1147386871"
+          ],
+          "tags": [
+            "건축",
+            "미래적",
+            "시네마틱"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-1147386871"
+        },
+        {
+          "id": "minimal-architecture",
+          "name": "미니멀 아키텍처",
+          "description": "파스텔과 미니멀 형태를 강조한 공간",
+          "codes": [
+            "1610119371"
+          ],
+          "tags": [
+            "건축",
+            "미니멀",
+            "파스텔"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-1610119371"
+        },
+        {
+          "id": "luminous-jade-space",
+          "name": "루미너스 제이드 스페이스",
+          "description": "청록 계열의 몽환적이고 시네마틱한 공간",
+          "codes": [
+            "456370895"
+          ],
+          "tags": [
+            "건축",
+            "시네마틱",
+            "초현실"
+          ],
+          "sourceLabel": "Geniea",
+          "sourceUrl": "https://www.geniea.com/sref/sref-456370895"
+        }
+      ]
+    },
+    {
+      "id": "minimal-design",
+      "name": "미니멀 / 디자인",
+      "description": "절제된 형태, 라인, 플랫 벡터와 그래픽",
+      "icon": "⬜",
+      "presets": [
+        {
+          "id": "minimal-cute",
+          "name": "소프트 미니멀",
+          "description": "부드러운 컬러와 단순한 형태의 미니멀",
+          "codes": [
+            "3355910629"
+          ],
+          "tags": [
+            "미니멀",
+            "큐트"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Minimalism"
+        },
+        {
+          "id": "flat-vector-minimal",
+          "name": "플랫 벡터 미니멀",
+          "description": "평면 벡터 기반의 명확한 미니멀 디자인",
+          "codes": [
+            "811417151"
+          ],
+          "tags": [
+            "플랫 벡터",
+            "미니멀",
+            "일러스트"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Minimalism"
+        },
+        {
+          "id": "warm-minimal",
+          "name": "웜 미니멀",
+          "description": "베이지와 브라운 계열의 절제된 미니멀",
+          "codes": [
+            "2176980334"
+          ],
+          "tags": [
+            "미니멀"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Minimalism"
+        },
+        {
+          "id": "minimal-line-art",
+          "name": "미니멀 라인아트",
+          "description": "라인 중심의 간결하고 차가운 디자인",
+          "codes": [
+            "3903540031"
+          ],
+          "tags": [
+            "라인아트",
+            "미니멀"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Minimalism"
+        },
+        {
+          "id": "red-black-minimal",
+          "name": "레드 블랙 미니멀",
+          "description": "레드·블랙 대비를 활용한 강한 미니멀",
+          "codes": [
+            "2750431991"
+          ],
+          "tags": [
+            "미니멀",
+            "레드",
+            "블랙"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Minimalism"
+        },
+        {
+          "id": "cool-minimal",
+          "name": "쿨 미니멀",
+          "description": "청회색 계열의 정돈된 미니멀 스타일",
+          "codes": [
+            "3012852418"
+          ],
+          "tags": [
+            "미니멀"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Minimalism"
+        }
+      ]
+    },
+    {
+      "id": "3d-cgi",
+      "name": "3D / CGI",
+      "description": "3D 오브젝트, 캐릭터, 렌더·CGI 표현",
+      "icon": "🧊",
+      "presets": [
+        {
+          "id": "pink-3d",
+          "name": "핑크 3D",
+          "description": "핑크 중심의 매끈한 3D 렌더",
+          "codes": [
+            "228733273"
+          ],
+          "tags": [
+            "3D",
+            "핑크"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/3D"
+        },
+        {
+          "id": "black-3d",
+          "name": "블랙 3D",
+          "description": "어두운 재질과 대비가 강한 3D 스타일",
+          "codes": [
+            "1007775450"
+          ],
+          "tags": [
+            "3D",
+            "블랙"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/3D"
+        },
+        {
+          "id": "cute-3d",
+          "name": "큐트 3D",
+          "description": "밝고 귀여운 핑크 계열 3D",
+          "codes": [
+            "3135084708"
+          ],
+          "tags": [
+            "3D",
+            "핑크",
+            "큐트"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/3D"
+        },
+        {
+          "id": "blue-3d",
+          "name": "블루 3D",
+          "description": "블루 계열의 청량한 3D 렌더",
+          "codes": [
+            "72314753"
+          ],
+          "tags": [
+            "3D",
+            "블루"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/3D"
+        },
+        {
+          "id": "green-3d",
+          "name": "그린 3D",
+          "description": "그린 톤의 선명한 3D 그래픽",
+          "codes": [
+            "2011192037"
+          ],
+          "tags": [
+            "3D",
+            "그린"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/3D"
+        },
+        {
+          "id": "photo-3d",
+          "name": "포토 3D",
+          "description": "사진적 조명과 3D 렌더를 결합한 스타일",
+          "codes": [
+            "534505"
+          ],
+          "tags": [
+            "사진",
+            "3D"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/3D"
+        }
+      ]
+    },
+    {
+      "id": "fineart-painting",
+      "name": "파인아트 / 회화",
+      "description": "유화, 회화적 질감, 전통·실험 미술",
+      "icon": "🖼️",
+      "presets": [
+        {
+          "id": "vector-oil",
+          "name": "벡터 오일 페인팅",
+          "description": "벡터적인 형태와 유화 질감을 결합",
+          "codes": [
+            "1685452084"
+          ],
+          "tags": [
+            "일러스트",
+            "벡터",
+            "유화"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Oil-painting"
+        },
+        {
+          "id": "orange-oil",
+          "name": "오렌지 오일",
+          "description": "따뜻한 오렌지·브라운 중심의 유화",
+          "codes": [
+            "1890934837"
+          ],
+          "tags": [
+            "유화",
+            "오렌지"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Oil-painting"
+        },
+        {
+          "id": "illustrative-oil",
+          "name": "일러스트 오일",
+          "description": "일러스트와 유화의 중간 질감",
+          "codes": [
+            "4266228653"
+          ],
+          "tags": [
+            "오렌지",
+            "일러스트",
+            "유화"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Oil-painting"
+        },
+        {
+          "id": "surreal-vintage-oil",
+          "name": "서리얼 빈티지 오일",
+          "description": "초현실과 빈티지 질감이 섞인 회화",
+          "codes": [
+            "364789122"
+          ],
+          "tags": [
+            "초현실",
+            "유화",
+            "빈티지"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Oil-painting"
+        },
+        {
+          "id": "classic-vintage-oil",
+          "name": "클래식 빈티지 오일",
+          "description": "오래된 회화 작품 같은 클래식 유화",
+          "codes": [
+            "2379995174"
+          ],
+          "tags": [
+            "빈티지",
+            "유화"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Oil-painting"
+        },
+        {
+          "id": "muted-vintage-oil",
+          "name": "뮤트 빈티지 오일",
+          "description": "채도가 낮고 차분한 빈티지 유화",
+          "codes": [
+            "1855712653"
+          ],
+          "tags": [
+            "유화",
+            "빈티지"
+          ],
+          "sourceLabel": "PromptsRef",
+          "sourceUrl": "https://promptsref.com/style/Oil-painting"
+        }
+      ]
+    }
+  ]
+}

@@ -132,7 +132,7 @@ export default function Home() {
             )}
 
             {activeTab === "presets" && (
-              <div className="max-w-2xl mx-auto">
+              <div className="max-w-5xl mx-auto">
                 <StylePresets onSelectPreset={handlePresetSelect} />
               </div>
             )}
